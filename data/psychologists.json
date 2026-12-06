@@ -1,0 +1,34 @@
+[
+  {
+    "name": "[SAMPLE DATA] Dr. A. Sharma, Clinical Psychologist",
+    "type": "psychologist",
+    "city": "Bengaluru",
+    "pincode": "560029",
+    "phone": "080-0000-1001",
+    "address": "Sample address — Jayanagar, Bengaluru, Karnataka"
+  },
+  {
+    "name": "[SAMPLE DATA] Dr. V. Reddy, Counselling Psychologist",
+    "type": "psychologist",
+    "city": "Bengaluru",
+    "pincode": "560034",
+    "phone": "080-0000-1002",
+    "address": "Sample address — Koramangala, Bengaluru, Karnataka"
+  },
+  {
+    "name": "[SAMPLE DATA] Dr. P. Nair, Psychiatrist",
+    "type": "psychologist",
+    "city": "Bengaluru",
+    "pincode": "560066",
+    "phone": "080-0000-1003",
+    "address": "Sample address — Whitefield, Bengaluru, Karnataka"
+  },
+  {
+    "name": "[SAMPLE DATA] Dr. K. Iyer, Clinical Psychologist",
+    "type": "psychologist",
+    "city": "Bengaluru",
+    "pincode": "560095",
+    "phone": "080-0000-1004",
+    "address": "Sample address — Bannerghatta Road, Bengaluru, Karnataka"
+  }
+]

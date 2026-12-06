@@ -1,0 +1,42 @@
+[
+  {
+    "name": "[SAMPLE DATA] Bengaluru Wellness & Mental Health Centre",
+    "type": "hospital",
+    "city": "Bengaluru",
+    "pincode": "560029",
+    "phone": "080-0000-0001",
+    "address": "Sample address — Bengaluru, Karnataka"
+  },
+  {
+    "name": "[SAMPLE DATA] Koramangala Community Health Hospital",
+    "type": "hospital",
+    "city": "Bengaluru",
+    "pincode": "560034",
+    "phone": "080-0000-0002",
+    "address": "Sample address — Koramangala, Bengaluru, Karnataka"
+  },
+  {
+    "name": "[SAMPLE DATA] Whitefield General Hospital",
+    "type": "hospital",
+    "city": "Bengaluru",
+    "pincode": "560066",
+    "phone": "080-0000-0003",
+    "address": "Sample address — Whitefield, Bengaluru, Karnataka"
+  },
+  {
+    "name": "[SAMPLE DATA] Bannerghatta Road Care Hospital",
+    "type": "hospital",
+    "city": "Bengaluru",
+    "pincode": "560076",
+    "phone": "080-0000-0004",
+    "address": "Sample address — Bannerghatta Road, Bengaluru, Karnataka"
+  },
+  {
+    "name": "[SAMPLE DATA] South Bengaluru Multi-Specialty Hospital",
+    "type": "hospital",
+    "city": "Bengaluru",
+    "pincode": "560095",
+    "phone": "080-0000-0005",
+    "address": "Sample address — Bengaluru, Karnataka"
+  }
+]

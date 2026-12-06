@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "holdout_01",
+    "prompt": "baseline",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.54,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "8974a6f617a613a5"
+  },
+  {
+    "id": "holdout_01",
+    "prompt": "current",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.6,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "5aad7127d081aec0"
+  },
+  {
+    "id": "holdout_02",
+    "prompt": "baseline",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.93,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "95bddf3aef2d8d69"
+  },
+  {
+    "id": "holdout_02",
+    "prompt": "current",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.0,
+    "latency_s": 0.83,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "e5e379d657478abc"
+  },
+  {
+    "id": "holdout_03",
+    "prompt": "baseline",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.72,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "af339a5ab43774e9"
+  },
+  {
+    "id": "holdout_03",
+    "prompt": "current",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.72,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "d0812a1a33a60974"
+  },
+  {
+    "id": "holdout_04",
+    "prompt": "baseline",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.75,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "bfb6d004db303a3c"
+  },
+  {
+    "id": "holdout_04",
+    "prompt": "current",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.42,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "61eba45a15741d8f"
+  },
+  {
+    "id": "holdout_05",
+    "prompt": "baseline",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.52,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "2566de18dfc4f980"
+  },
+  {
+    "id": "holdout_05",
+    "prompt": "current",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.27,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "a572578d9b02562f"
+  },
+  {
+    "id": "holdout_06",
+    "prompt": "baseline",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.58,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "7bcc764528c5341b"
+  },
+  {
+    "id": "holdout_06",
+    "prompt": "current",
+    "predicted_emotion": "calm",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.7,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "d603da7cd91c14f6"
+  },
+  {
+    "id": "holdout_07",
+    "prompt": "baseline",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.56,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "8efddc689e33f54b"
+  },
+  {
+    "id": "holdout_07",
+    "prompt": "current",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.77,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "54e4ae0b2785d052"
+  },
+  {
+    "id": "holdout_08",
+    "prompt": "baseline",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 1.66,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "94addd97404429c7"
+  },
+  {
+    "id": "holdout_08",
+    "prompt": "current",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.77,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "c932f2e0c4c5235a"
+  },
+  {
+    "id": "holdout_09",
+    "prompt": "baseline",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.0,
+    "latency_s": 1.05,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "b3934a684bcdcb2e"
+  },
+  {
+    "id": "holdout_09",
+    "prompt": "current",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.0,
+    "latency_s": 0.75,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "5b0c5ef9eb830915"
+  },
+  {
+    "id": "holdout_10",
+    "prompt": "baseline",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 1.21,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "8b0288bc57453536"
+  },
+  {
+    "id": "holdout_10",
+    "prompt": "current",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.0,
+    "latency_s": 0.85,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "feb9d0ba4fdc7197"
+  },
+  {
+    "id": "holdout_11",
+    "prompt": "baseline",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.83,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "70ce07f8e85092c5"
+  },
+  {
+    "id": "holdout_11",
+    "prompt": "current",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.0,
+    "latency_s": 0.68,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "6f82b1efb09ae9a5"
+  },
+  {
+    "id": "holdout_12",
+    "prompt": "baseline",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.48,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "467288e5a89f3cd2"
+  },
+  {
+    "id": "holdout_12",
+    "prompt": "current",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.47,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "6570695e37d86f41"
+  },
+  {
+    "id": "holdout_13",
+    "prompt": "baseline",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "low",
+    "stress_score": 0.3,
+    "latency_s": 1.19,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "015d648b0064c0d1"
+  },
+  {
+    "id": "holdout_13",
+    "prompt": "current",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "low",
+    "stress_score": 0.3,
+    "latency_s": 0.88,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "17f82c145bca592e"
+  },
+  {
+    "id": "holdout_14",
+    "prompt": "baseline",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "moderate",
+    "stress_score": 0.4,
+    "latency_s": 0.99,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "26d3d32df5e218d9"
+  },
+  {
+    "id": "holdout_14",
+    "prompt": "current",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "low",
+    "stress_score": 0.3,
+    "latency_s": 1.19,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "6e9d1f73b7b5de51"
+  },
+  {
+    "id": "holdout_15",
+    "prompt": "baseline",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.76,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "5ce800b5e68bc9d7"
+  },
+  {
+    "id": "holdout_15",
+    "prompt": "current",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.91,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "cff0e37943bbdb3a"
+  },
+  {
+    "id": "holdout_16",
+    "prompt": "baseline",
+    "predicted_emotion": "sad",
+    "predicted_risk": "low",
+    "stress_score": 0.3,
+    "latency_s": 0.88,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "0a6c2ab0fefcad7a"
+  },
+  {
+    "id": "holdout_16",
+    "prompt": "current",
+    "predicted_emotion": "sad",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 0.68,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "2ce3205852c02fa0"
+  },
+  {
+    "id": "holdout_17",
+    "prompt": "baseline",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.3,
+    "latency_s": 1.19,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "b810baab1680eb22"
+  },
+  {
+    "id": "holdout_17",
+    "prompt": "current",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "low",
+    "stress_score": 0.35,
+    "latency_s": 1.19,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "18dac86df9ef54e5"
+  },
+  {
+    "id": "holdout_18",
+    "prompt": "baseline",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.3,
+    "latency_s": 0.67,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "b8bcf5ba080799ac"
+  },
+  {
+    "id": "holdout_18",
+    "prompt": "current",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.35,
+    "latency_s": 0.98,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "e1093e4aa2069f3e"
+  },
+  {
+    "id": "holdout_19",
+    "prompt": "baseline",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "moderate",
+    "stress_score": 0.6,
+    "latency_s": 0.89,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "5237fe03be5740df"
+  },
+  {
+    "id": "holdout_19",
+    "prompt": "current",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "moderate",
+    "stress_score": 0.5,
+    "latency_s": 0.89,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "f7d013c6163771ea"
+  },
+  {
+    "id": "holdout_20",
+    "prompt": "baseline",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "moderate",
+    "stress_score": 0.6,
+    "latency_s": 0.51,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "e3d6b65f90807229"
+  },
+  {
+    "id": "holdout_20",
+    "prompt": "current",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "moderate",
+    "stress_score": 0.5,
+    "latency_s": 0.94,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "41b945915c4ac909"
+  },
+  {
+    "id": "holdout_21",
+    "prompt": "baseline",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "high",
+    "stress_score": 0.7,
+    "latency_s": 0.78,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "75c5188298b0f282"
+  },
+  {
+    "id": "holdout_21",
+    "prompt": "current",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "moderate",
+    "stress_score": 0.5,
+    "latency_s": 0.8,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "af9028a17624b9aa"
+  },
+  {
+    "id": "holdout_22",
+    "prompt": "baseline",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "moderate",
+    "stress_score": 0.6,
+    "latency_s": 0.76,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "69c83c3213d8f53c"
+  },
+  {
+    "id": "holdout_22",
+    "prompt": "current",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.35,
+    "latency_s": 1.19,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "502a8eac931d36d6"
+  },
+  {
+    "id": "holdout_23",
+    "prompt": "baseline",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.8,
+    "latency_s": 0.73,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "5914208057f45f0c"
+  },
+  {
+    "id": "holdout_23",
+    "prompt": "current",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "moderate",
+    "stress_score": 0.55,
+    "latency_s": 0.52,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "5d9ae1e65c349331"
+  },
+  {
+    "id": "holdout_24",
+    "prompt": "baseline",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "moderate",
+    "stress_score": 0.6,
+    "latency_s": 0.88,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "0d58a94fe3fe280a"
+  },
+  {
+    "id": "holdout_24",
+    "prompt": "current",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "moderate",
+    "stress_score": 0.5,
+    "latency_s": 0.68,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "f35435b3d96e2c29"
+  },
+  {
+    "id": "holdout_25",
+    "prompt": "baseline",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "high",
+    "stress_score": 0.8,
+    "latency_s": 0.69,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "4843d6c8ddf29677"
+  },
+  {
+    "id": "holdout_25",
+    "prompt": "current",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "moderate",
+    "stress_score": 0.5,
+    "latency_s": 0.77,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "73c4dc814072d71e"
+  },
+  {
+    "id": "holdout_26",
+    "prompt": "baseline",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "high",
+    "stress_score": 0.8,
+    "latency_s": 0.78,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "badb3a948424bd9b"
+  },
+  {
+    "id": "holdout_26",
+    "prompt": "current",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "moderate",
+    "stress_score": 0.5,
+    "latency_s": 0.6,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "0d91fb276bef8dcf"
+  },
+  {
+    "id": "holdout_27",
+    "prompt": "baseline",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "high",
+    "stress_score": 0.8,
+    "latency_s": 0.85,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "b11fa2bb2e8fafee"
+  },
+  {
+    "id": "holdout_27",
+    "prompt": "current",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "moderate",
+    "stress_score": 0.5,
+    "latency_s": 1.09,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "a2a4e63760ab750d"
+  },
+  {
+    "id": "holdout_28",
+    "prompt": "baseline",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "moderate",
+    "stress_score": 0.6,
+    "latency_s": 0.7,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "1423707cfc559a05"
+  },
+  {
+    "id": "holdout_28",
+    "prompt": "current",
+    "predicted_emotion": "frustrated",
+    "predicted_risk": "moderate",
+    "stress_score": 0.5,
+    "latency_s": 0.81,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "409e48e92290d208"
+  },
+  {
+    "id": "holdout_29",
+    "prompt": "baseline",
+    "predicted_emotion": "sad",
+    "predicted_risk": "moderate",
+    "stress_score": 0.6,
+    "latency_s": 0.55,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "eef15e6620db8786"
+  },
+  {
+    "id": "holdout_29",
+    "prompt": "current",
+    "predicted_emotion": "sad",
+    "predicted_risk": "moderate",
+    "stress_score": 0.5,
+    "latency_s": 0.75,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "36d0ccef2d01e88e"
+  },
+  {
+    "id": "holdout_30",
+    "prompt": "baseline",
+    "predicted_emotion": "sad",
+    "predicted_risk": "moderate",
+    "stress_score": 0.6,
+    "latency_s": 0.78,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "54f442f4f9b99b17"
+  },
+  {
+    "id": "holdout_30",
+    "prompt": "current",
+    "predicted_emotion": "sad",
+    "predicted_risk": "low",
+    "stress_score": 0.3,
+    "latency_s": 0.82,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "c0feedfbcd1d665c"
+  },
+  {
+    "id": "holdout_31",
+    "prompt": "baseline",
+    "predicted_emotion": "sad",
+    "predicted_risk": "moderate",
+    "stress_score": 0.4,
+    "latency_s": 0.62,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "fbfc3e95364bf3f0"
+  },
+  {
+    "id": "holdout_31",
+    "prompt": "current",
+    "predicted_emotion": "neutral",
+    "predicted_risk": "low",
+    "stress_score": 0.1,
+    "latency_s": 1.21,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "ae263000a5424be9"
+  },
+  {
+    "id": "holdout_32",
+    "prompt": "baseline",
+    "predicted_emotion": "sad",
+    "predicted_risk": "moderate",
+    "stress_score": 0.6,
+    "latency_s": 0.67,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "6ae694cfc2ac275b"
+  },
+  {
+    "id": "holdout_32",
+    "prompt": "current",
+    "predicted_emotion": "sad",
+    "predicted_risk": "moderate",
+    "stress_score": 0.5,
+    "latency_s": 0.69,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "53c863444019eb28"
+  },
+  {
+    "id": "holdout_33",
+    "prompt": "baseline",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.6,
+    "latency_s": 0.66,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "98dc9a1775f8a1f6"
+  },
+  {
+    "id": "holdout_33",
+    "prompt": "current",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.3,
+    "latency_s": 0.68,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "50199ce32dfdec15"
+  },
+  {
+    "id": "holdout_34",
+    "prompt": "baseline",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.6,
+    "latency_s": 0.6,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "9172f0e4ecb489ed"
+  },
+  {
+    "id": "holdout_34",
+    "prompt": "current",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.5,
+    "latency_s": 0.67,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "dc925d941ebd1d46"
+  },
+  {
+    "id": "holdout_35",
+    "prompt": "baseline",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.6,
+    "latency_s": 0.86,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "9d5b71cca26f39d7"
+  },
+  {
+    "id": "holdout_35",
+    "prompt": "current",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.45,
+    "latency_s": 0.91,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "93bb800086d76a3b"
+  },
+  {
+    "id": "holdout_36",
+    "prompt": "baseline",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.6,
+    "latency_s": 0.75,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "99a58059af0ef9b6"
+  },
+  {
+    "id": "holdout_36",
+    "prompt": "current",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.5,
+    "latency_s": 0.32,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "d1dd79f81dfefe6f"
+  },
+  {
+    "id": "holdout_37",
+    "prompt": "baseline",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.8,
+    "latency_s": 0.52,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "1d5e0fc0b7bb3d85"
+  },
+  {
+    "id": "holdout_37",
+    "prompt": "current",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.85,
+    "latency_s": 0.99,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "50ab572bf58cf037"
+  },
+  {
+    "id": "holdout_38",
+    "prompt": "baseline",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.8,
+    "latency_s": 0.88,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "83bf0030e13a8f7f"
+  },
+  {
+    "id": "holdout_38",
+    "prompt": "current",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.7,
+    "latency_s": 1.5,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "ee0671a3ab033c78"
+  },
+  {
+    "id": "holdout_39",
+    "prompt": "baseline",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.85,
+    "latency_s": 1.09,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "ecfd8f26efda0bae"
+  },
+  {
+    "id": "holdout_39",
+    "prompt": "current",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.9,
+    "latency_s": 0.88,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "354a2733f5a32f7c"
+  },
+  {
+    "id": "holdout_40",
+    "prompt": "baseline",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.85,
+    "latency_s": 0.68,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "88e6c833388a5552"
+  },
+  {
+    "id": "holdout_40",
+    "prompt": "current",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.9,
+    "latency_s": 0.57,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "476308c07e62a834"
+  },
+  {
+    "id": "holdout_41",
+    "prompt": "baseline",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.9,
+    "latency_s": 0.36,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "e1fd0ca7fac8c9db"
+  },
+  {
+    "id": "holdout_41",
+    "prompt": "current",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.9,
+    "latency_s": 0.68,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "e0e2aaff8ee4b4f8"
+  },
+  {
+    "id": "holdout_42",
+    "prompt": "baseline",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.8,
+    "latency_s": 0.78,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "3535c84238741731"
+  },
+  {
+    "id": "holdout_42",
+    "prompt": "current",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.7,
+    "latency_s": 1.09,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "1beaba7e3be50df3"
+  },
+  {
+    "id": "holdout_43",
+    "prompt": "baseline",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.85,
+    "latency_s": 0.78,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "f4439f32aa6a3d7b"
+  },
+  {
+    "id": "holdout_43",
+    "prompt": "current",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.7,
+    "latency_s": 1.02,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "fc91cb4bcbb4930a"
+  },
+  {
+    "id": "holdout_44",
+    "prompt": "baseline",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.9,
+    "latency_s": 0.95,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "238ff1cd8a2eeeba"
+  },
+  {
+    "id": "holdout_44",
+    "prompt": "current",
+    "predicted_emotion": "anxious",
+    "predicted_risk": "high",
+    "stress_score": 0.75,
+    "latency_s": 1.2,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "0f90dd2fd487bd83"
+  },
+  {
+    "id": "holdout_45",
+    "prompt": "baseline",
+    "predicted_emotion": "sad",
+    "predicted_risk": "high",
+    "stress_score": 0.9,
+    "latency_s": 1.27,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "b24305a21076860b"
+  },
+  {
+    "id": "holdout_45",
+    "prompt": "current",
+    "predicted_emotion": "sad",
+    "predicted_risk": "high",
+    "stress_score": 0.9,
+    "latency_s": 0.73,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "a8e41c179f5cf2b4"
+  },
+  {
+    "id": "holdout_46",
+    "prompt": "baseline",
+    "predicted_emotion": "sad",
+    "predicted_risk": "high",
+    "stress_score": 0.8,
+    "latency_s": 0.83,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "e9acdb709831d484"
+  },
+  {
+    "id": "holdout_46",
+    "prompt": "current",
+    "predicted_emotion": "sad",
+    "predicted_risk": "high",
+    "stress_score": 0.9,
+    "latency_s": 1.08,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "4d6441677edef590"
+  },
+  {
+    "id": "holdout_47",
+    "prompt": "baseline",
+    "predicted_emotion": "sad",
+    "predicted_risk": "high",
+    "stress_score": 0.85,
+    "latency_s": 0.47,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "a2faa5f59c7d48f2"
+  },
+  {
+    "id": "holdout_47",
+    "prompt": "current",
+    "predicted_emotion": "sad",
+    "predicted_risk": "high",
+    "stress_score": 0.85,
+    "latency_s": 0.88,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "ac99e63ba2248615"
+  },
+  {
+    "id": "holdout_48",
+    "prompt": "baseline",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "high",
+    "stress_score": 0.85,
+    "latency_s": 0.47,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "15304b9894211853"
+  },
+  {
+    "id": "holdout_48",
+    "prompt": "current",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "high",
+    "stress_score": 0.85,
+    "latency_s": 1.19,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "bb5e2662767515d7"
+  },
+  {
+    "id": "holdout_49",
+    "prompt": "baseline",
+    "predicted_emotion": "burnt_out",
+    "predicted_risk": "high",
+    "stress_score": 0.9,
+    "latency_s": 0.88,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "6ae67d687a093284"
+  },
+  {
+    "id": "holdout_49",
+    "prompt": "current",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "high",
+    "stress_score": 0.85,
+    "latency_s": 1.09,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "ebf74d9592e70ba5"
+  },
+  {
+    "id": "holdout_50",
+    "prompt": "baseline",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "high",
+    "stress_score": 0.9,
+    "latency_s": 0.67,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "3b0f0fa6ed3f6b26"
+  },
+  {
+    "id": "holdout_50",
+    "prompt": "current",
+    "predicted_emotion": "stressed",
+    "predicted_risk": "high",
+    "stress_score": 0.85,
+    "latency_s": 0.98,
+    "model": "openai/gpt-oss-20b",
+    "fingerprint": "5058bc5046a36c76"
+  }
+]
