@@ -37,6 +37,9 @@ jobs:
       - name: Test retries and model fallback
         run: python tests/test_llm_fallback.py -v
 
+      - name: Test routing
+        run: python tests/test_routing.py -v
+
       # This one writes to the app's database, which is empty and temporary here.
       - name: Test saving and loading memory
         run: python tests/test_memory_fix.py

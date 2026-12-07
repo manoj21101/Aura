@@ -15,6 +15,10 @@ than true press-to-start/press-to-stop streaming.
 Recordings: each microphone recording is deleted as soon as transcription
 finishes, whether it succeeds, fails or returns nothing.
 
+Routing: graph/workflow.py decides which path a message takes and returns it
+as "route". After a follow-up question, the next recording is added to the
+first one and analysed together, so AURA asks at most once per check-in.
+
 Escalation: when risk_level comes back "high", the national Tele MANAS
 helpline is shown immediately and stays visible. Local resources are NOT
 shown automatically. Per config.constants.CONSENT_REQUIRED_BEFORE_ESCALATION,
@@ -38,6 +42,7 @@ import streamlit as st
 
 from agents.escalation_agent import escalation_agent, EscalationAgentError
 from agents.speech_agent import speech_agent
+from config.messages import CHECK_IN_FAILED_MESSAGE
 from graph.workflow import workflow
 
 # --------------------------------------------------------------------------
@@ -145,6 +150,10 @@ def _init_state() -> None:
         "last_result": None,
         "last_response_audio": None,
         "processing_error": None,
+        # Shown with the error when a message could not be analysed.
+        "show_helpline": False,
+        # {"employee_id", "transcript"} while waiting for a follow-up answer.
+        "pending_follow_up": None,
         "turn_count": 0,
         "recording_seconds": 5,
         # Escalation consent state — tracked per turn_count, reset whenever
@@ -211,6 +220,8 @@ def _reset_conversation() -> None:
     st.session_state.last_result = None
     st.session_state.last_response_audio = None
     st.session_state.processing_error = None
+    st.session_state.show_helpline = False
+    st.session_state.pending_follow_up = None
     st.session_state.turn_count = 0
     st.session_state.escalation_status = "not_applicable"
     st.session_state.escalation_pincode = ""
@@ -323,9 +334,13 @@ st.session_state.recording_seconds = st.slider(
     help="How long to record before automatically stopping.",
 )
 
+if st.session_state.pending_follow_up:
+    st.info("AURA asked you a question below. Press Start Recording to answer it.")
+
 record_clicked = st.button("🔴 Start Recording", use_container_width=True)
 
 if record_clicked:
+    st.session_state.show_helpline = False
     with st.spinner(f"🎙️ Recording for {st.session_state.recording_seconds}s — speak now..."):
         try:
             wav_path = _record_audio(st.session_state.recording_seconds, device_index)
@@ -352,9 +367,21 @@ if record_clicked:
                 )
         else:
             with st.spinner("🧭 Running AURA workflow..."):
+                # If this answers a follow-up, analyse both messages together.
+                # Never mix messages from two different people.
+                pending = st.session_state.pending_follow_up
+                st.session_state.pending_follow_up = None
+                is_answer = (
+                    pending is not None
+                    and pending["employee_id"] == st.session_state.employee_id
+                )
+                if is_answer:
+                    transcript = f"{pending['transcript']}\n{transcript}"
+
                 initial_state = {
                     "employee_id": st.session_state.employee_id,
                     "transcript": transcript,
+                    "follow_up_asked": is_answer,
                 }
                 try:
                     result = workflow.invoke(initial_state)
@@ -362,6 +389,23 @@ if record_clicked:
                 except Exception as e:
                     st.session_state.processing_error = str(e)
                     result = None
+
+                if result is not None and result.get("route") == "failed":
+                    st.session_state.processing_error = "Emotion analysis failed."
+                    result = None
+
+                if result is None:
+                    # The risk is unknown, so offer the helpline and remove the
+                    # previous result, which could wrongly look like this one.
+                    st.session_state.show_helpline = True
+                    st.session_state.last_result = None
+                    st.session_state.last_response_audio = None
+                    st.session_state.escalation_status = "not_applicable"
+                elif result.get("route") == "follow_up":
+                    st.session_state.pending_follow_up = {
+                        "employee_id": st.session_state.employee_id,
+                        "transcript": transcript,
+                    }
 
             if result is not None:
                 response_text = result.get("response_text", "")
@@ -399,28 +443,19 @@ if record_clicked:
                     }
                 )
 
-                emotion = result.get("emotion")
-
-                st.session_state.emotion_history.append(
-                    {
-                        "timestamp": timestamp,
-                        "label": _emotion_label(emotion),
-                        "stress": _emotion_stress(emotion),
-                        "confidence": _emotion_confidence(emotion),
-                    }
-                )
+                # AURA wasn't sure yet, so don't record an emotion for a follow-up.
+                if result.get("route") != "follow_up":
+                    emotion = result.get("emotion")
+                    st.session_state.emotion_history.append(
+                        {
+                            "timestamp": timestamp,
+                            "label": _emotion_label(emotion),
+                            "stress": _emotion_stress(emotion),
+                            "confidence": _emotion_confidence(emotion),
+                        }
+                    )
 
     st.rerun()
-
-
-# --------------------------------------------------------------------------
-# Errors
-# --------------------------------------------------------------------------
-
-if st.session_state.processing_error:
-    st.error("Something went wrong while processing your last turn.")
-    with st.expander("Details"):
-        st.code(st.session_state.processing_error)
 
 
 # --------------------------------------------------------------------------
@@ -538,6 +573,20 @@ def _render_escalation_block() -> None:
 
 
 # --------------------------------------------------------------------------
+# Errors
+# --------------------------------------------------------------------------
+
+if st.session_state.processing_error:
+    if st.session_state.show_helpline:
+        st.error(CHECK_IN_FAILED_MESSAGE)
+        _render_helpline()
+    else:
+        st.error("Something went wrong while processing your last turn.")
+    with st.expander("Details"):
+        st.code(st.session_state.processing_error)
+
+
+# --------------------------------------------------------------------------
 # Latest turn display
 # --------------------------------------------------------------------------
 
@@ -558,53 +607,55 @@ if result:
         unsafe_allow_html=True,
     )
 
-    col1, col2 = st.columns(2)
+    # After a follow-up question there is no settled emotion, risk or summary yet.
+    if result.get("route") != "follow_up":
+        col1, col2 = st.columns(2)
 
-    with col1:
+        with col1:
+            st.markdown(
+                f"""
+                <div class="wm-card">
+                    <h4>💛 Emotion</h4>
+                    <p style="font-size:1.3rem; margin:0;">
+                        {_emotion_label(emotion)}
+                    </p>
+                    <p style="margin:0.4rem 0 0 0;">
+                        Stress score:
+                        <b>{_emotion_stress(emotion)}</b>
+                        &nbsp;·&nbsp;
+                        Confidence:
+                        <b>{_emotion_confidence(emotion)}</b>
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        with col2:
+            st.markdown(
+                f"""
+                <div class="wm-card">
+                    <h4>⚠️ Risk Level</h4>
+                    <span class="wm-badge" style="background-color:{_risk_color(risk_level)};">
+                        {_risk_label(risk_level)}
+                    </span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        if _is_high_risk(risk_level):
+            _render_escalation_block()
+
         st.markdown(
             f"""
             <div class="wm-card">
-                <h4>💛 Emotion</h4>
-                <p style="font-size:1.3rem; margin:0;">
-                    {_emotion_label(emotion)}
-                </p>
-                <p style="margin:0.4rem 0 0 0;">
-                    Stress score:
-                    <b>{_emotion_stress(emotion)}</b>
-                    &nbsp;·&nbsp;
-                    Confidence:
-                    <b>{_emotion_confidence(emotion)}</b>
-                </p>
+                <h4>📝 Conversation Summary</h4>
+                <p style="margin:0;">{summary}</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
-
-    with col2:
-        st.markdown(
-            f"""
-            <div class="wm-card">
-                <h4>⚠️ Risk Level</h4>
-                <span class="wm-badge" style="background-color:{_risk_color(risk_level)};">
-                    {_risk_label(risk_level)}
-                </span>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    if _is_high_risk(risk_level):
-        _render_escalation_block()
-
-    st.markdown(
-        f"""
-        <div class="wm-card">
-            <h4>📝 Conversation Summary</h4>
-            <p style="margin:0;">{summary}</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
     st.markdown(
         f"""

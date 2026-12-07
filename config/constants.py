@@ -40,6 +40,10 @@ HIGH_RISK_EMOTIONS: frozenset[EmotionLabel] = frozenset(
     {EmotionLabel.BURNT_OUT, EmotionLabel.ANXIOUS}
 )
 
+# Below this confidence, AURA asks one follow-up question instead of guessing.
+# The LLM reports its own confidence, so treat it as a rough signal only.
+FOLLOW_UP_CONFIDENCE_THRESHOLD: float = 0.7
+
 # Escalation must never happen without explicit, freshly-given consent.
 CONSENT_REQUIRED_BEFORE_ESCALATION: bool = True
 
