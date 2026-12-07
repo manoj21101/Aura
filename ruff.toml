@@ -1,0 +1,6 @@
+# Basic lint check: syntax errors (E9) and likely bugs such as undefined
+# names and unused imports (F). Code style is not enforced.
+target-version = "py311"
+
+[lint]
+select = ["E9", "F"]

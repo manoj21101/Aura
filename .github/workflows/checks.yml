@@ -1,0 +1,44 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+# The workflow can read the code but not change the repository.
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install packages
+        run: python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      # These tests use fakes, so no API key or microphone is needed.
+      - name: Test safety and privacy
+        run: python tests/test_safety_privacy.py -v
+
+      - name: Test retries and model fallback
+        run: python tests/test_llm_fallback.py -v
+
+      # This one writes to the app's database, which is empty and temporary here.
+      - name: Test saving and loading memory
+        run: python tests/test_memory_fix.py
+        env:
+          PYTHONPATH: .
