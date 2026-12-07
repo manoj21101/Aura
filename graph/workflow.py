@@ -7,6 +7,9 @@ The path depends on the result of each step:
     high risk               -> safety_response -> save_memory
     low confidence          -> follow_up
     everything else         -> memory -> reflection -> response -> save_memory
+
+With use_memory=False (used by the web app), the memory, reflection and
+save_memory steps are skipped, so no database is opened.
 """
 
 from __future__ import annotations
@@ -123,7 +126,15 @@ def route_after_risk(state: WellMindState) -> str:
     unsure = state["emotion"].confidence < FOLLOW_UP_CONFIDENCE_THRESHOLD
     if unsure and not state.get("follow_up_asked", False):
         return "follow_up"
-    return "memory"
+    return "memory" if _uses_memory(state) else "response"
+
+
+def route_after_reply(state: WellMindState) -> str:
+    return "save_memory" if _uses_memory(state) else END
+
+
+def _uses_memory(state: WellMindState) -> bool:
+    return state.get("use_memory", True)
 
 
 # --------------------------------------------------------------------------
@@ -144,12 +155,14 @@ builder.add_node("save_memory", save_memory_node)
 
 builder.add_edge(START, "detect_emotion")
 builder.add_conditional_edges("detect_emotion", route_after_emotion, ["analysis_failed", "risk"])
-builder.add_conditional_edges("risk", route_after_risk, ["safety_response", "follow_up", "memory"])
+builder.add_conditional_edges(
+    "risk", route_after_risk, ["safety_response", "follow_up", "memory", "response"]
+)
 
 builder.add_edge("memory", "reflection")
 builder.add_edge("reflection", "response")
-builder.add_edge("response", "save_memory")
-builder.add_edge("safety_response", "save_memory")
+builder.add_conditional_edges("response", route_after_reply, ["save_memory", END])
+builder.add_conditional_edges("safety_response", route_after_reply, ["save_memory", END])
 
 builder.add_edge("analysis_failed", END)
 builder.add_edge("follow_up", END)

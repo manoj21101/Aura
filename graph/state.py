@@ -41,6 +41,7 @@ class WellMindState(TypedDict, total=False):
 
     # --- Routing ---
     route: str  # path taken: "failed", "safety", "follow_up" or "normal"
+    use_memory: bool  # False for the web app, which saves nothing (default: True)
     follow_up_asked: bool  # set by the app once a follow-up has been asked
     needs_memory: bool
     needs_risk_check: bool

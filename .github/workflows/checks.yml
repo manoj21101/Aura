@@ -25,7 +25,7 @@ jobs:
           cache-dependency-path: requirements*.txt
 
       - name: Install packages
-        run: python -m pip install -r requirements.txt -r requirements-dev.txt
+        run: python -m pip install -r requirements.txt -r requirements-web.txt -r requirements-dev.txt
 
       - name: Lint
         run: ruff check .
@@ -40,8 +40,40 @@ jobs:
       - name: Test routing
         run: python tests/test_routing.py -v
 
+      - name: Test the web app
+        run: python tests/test_web.py -v
+
       # This one writes to the app's database, which is empty and temporary here.
       - name: Test saving and loading memory
         run: python tests/test_memory_fix.py
         env:
           PYTHONPATH: .
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      # A fake secret, to prove .dockerignore keeps .env out of the image.
+      - name: Build the image
+        run: |
+          echo "GENAI_API_KEY=fake" > .env
+          docker build -t aura-web .
+
+      - name: Check that it has no .env and is not running as root
+        run: |
+          docker run --rm aura-web sh -c 'test ! -e .env && test "$(id -u)" != 0 && ! touch /app/test 2>/dev/null'
+
+      - name: Start it and wait until it is healthy
+        run: |
+          docker run -d --name aura -p 127.0.0.1:8000:8000 --read-only --tmpfs /tmp \
+            -e GENAI_API_KEY=fake -e LLM_MODEL=fake aura-web
+          for i in $(seq 30); do
+            curl -fsS http://localhost:8000/health && exit 0
+            sleep 1
+          done
+          docker logs aura
+          exit 1

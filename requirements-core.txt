@@ -1,0 +1,23 @@
+# Packages shared by the Streamlit app and the web app
+
+# --- Workflow ---
+langgraph==0.2.39
+langchain-core==0.3.15
+
+# --- LLM (any OpenAI-compatible provider) ---
+langchain-openai==0.2.6
+openai==1.54.4
+instructor==1.8.2
+httpx==0.27.2
+
+# --- Speech-to-text ---
+SpeechRecognition==3.10.4
+# faster-whisper==1.0.3  # only for WHISPER_PROVIDER=local
+
+# --- Config / validation ---
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-dotenv==1.0.1
+
+# --- Utilities ---
+loguru==0.7.2

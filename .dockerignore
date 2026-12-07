@@ -1,0 +1,21 @@
+# Keep everything out of the image, then allow only what the web app needs.
+# This way .env, databases and recordings can never be copied in by mistake.
+*
+
+!requirements-core.txt
+!requirements-web.txt
+!agents/
+!config/
+!database/*.py
+!graph/
+!models/
+!prompts/
+!services/
+!web/
+
+**/__pycache__
+**/*.pyc
+**/.env*
+**/*.db
+**/*.wav
+**/.DS_Store
