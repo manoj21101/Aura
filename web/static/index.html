@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>AURA</h1>
+      <p>A private, spoken check-in. Nothing you say is saved by this app.</p>
+    </header>
+
+    <section class="recorder">
+      <button id="record" type="button">Start recording</button>
+      <p id="status" role="status">Up to 30 seconds.</p>
+      <label><input id="aloud" type="checkbox" checked> Read replies aloud</label>
+    </section>
+
+    <section id="helpline" class="helpline" role="alert" hidden>
+      <h2>Support is available now</h2>
+      <p>Tele MANAS: call <strong>14416 or 1800-891-4416</strong>. Free, confidential and open 24 hours a day.</p>
+      <p>If you or someone else is in immediate danger, call <strong>112</strong>.</p>
+    </section>
+
+    <section id="result" aria-live="polite" hidden>
+      <h2>You said</h2>
+      <p id="said" class="said"></p>
+      <h2>AURA</h2>
+      <p id="reply"></p>
+      <p id="details" class="details"></p>
+      <button id="stop" type="button" class="quiet">Stop reading</button>
+      <button id="restart" type="button" class="quiet">New check-in</button>
+    </section>
+
+    <footer>
+      AURA is a demo, not a medical device or crisis service. Your recording and message are sent to the
+      speech and AI services set up by whoever runs this app. If you need support in India, call Tele MANAS on
+      14416 or 1800-891-4416.
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

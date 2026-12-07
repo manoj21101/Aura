@@ -10,6 +10,7 @@ mistake.
 
 from __future__ import annotations
 
+import sqlite3
 from datetime import datetime
 
 from loguru import logger
@@ -34,7 +35,15 @@ class MemoryService:
 
     def __init__(self, db_path: str | None = None) -> None:
         self._db_path = db_path
-        init_db(db_path)
+        self._ready = False
+
+    def _connect(self) -> sqlite3.Connection:
+        """Open the database, creating it on first use. The web app never
+        calls this, so it never creates a database file."""
+        if not self._ready:
+            init_db(self._db_path)
+            self._ready = True
+        return get_connection(self._db_path)
 
     def save(self, record: MemoryRecord) -> None:
         """
@@ -47,7 +56,7 @@ class MemoryService:
         IGNORE), so this is safe to call on every single save with no
         extra cost after the first time for a given employee.
         """
-        connection = get_connection(self._db_path)
+        connection = self._connect()
         try:
             ensure_employee(connection, record.employee_id)
 
@@ -82,7 +91,7 @@ class MemoryService:
         context — e.g. "this employee has reported rising stress over the
         last 3 conversations."
         """
-        connection = get_connection(self._db_path)
+        connection = self._connect()
         try:
             rows = connection.execute(
                 """

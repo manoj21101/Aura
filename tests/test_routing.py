@@ -130,6 +130,19 @@ class RoutingTests(unittest.TestCase):
         with self.assertRaises(MemoryAgentError):
             self.check_in()
 
+    # --- Without memory (the web app) ---
+
+    def test_without_memory_every_route_works_and_opens_no_database(self):
+        connect = self.patch(memory_service, "_connect")
+        cases = [("sad", 0.9, 0.9, "safety", 0), ("calm", 0.1, 0.3, "follow_up", 0), ("calm", 0.1, 0.9, "normal", 1)]
+        for label, stress, confidence, route, llm_replies in cases:
+            with self.subTest(route=route):
+                self.llm_reply.reset_mock()
+                result = self.check_in(label, stress, confidence, use_memory=False)
+                self.assertEqual(result["route"], route)
+                self.assertEqual(self.llm_reply.call_count, llm_replies)
+        connect.assert_not_called()
+
     # --- Failure ---
 
     def test_failed_analysis_has_no_risk_level_and_saves_nothing(self):
