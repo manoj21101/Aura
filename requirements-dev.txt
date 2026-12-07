@@ -1,0 +1,2 @@
+# Tools for checking the code, not needed to run the app
+ruff==0.17.6

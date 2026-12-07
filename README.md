@@ -1,5 +1,7 @@
 # AURA
 
+[![Checks](https://github.com/manoj21101/Aura/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/manoj21101/Aura/actions/workflows/checks.yml)
+
 AURA is a voice-first wellness check-in assistant, built for a hackathon. You speak, and AURA transcribes what you said, estimates your emotion and stress level, assigns a risk level using fixed rules, and replies in text and speech.
 
 > **AURA is a demo, not a medical device or crisis service.** If you need support in India, call Tele MANAS on **14416** or **1800-891-4416** (free, 24/7). In an emergency, call your local emergency number.
@@ -57,6 +59,15 @@ These use fakes, so they need no API key, microphone or internet access:
 .venv/bin/python tests/test_safety_privacy.py -v
 .venv/bin/python tests/test_llm_fallback.py -v
 ```
+
+To run the lint check:
+
+```bash
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m ruff check .
+```
+
+GitHub Actions runs these checks, plus a database test, on every push and pull request. See [`checks.yml`](.github/workflows/checks.yml).
 
 ## Evaluation
 

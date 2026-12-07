@@ -12,7 +12,6 @@ from __future__ import annotations
 from loguru import logger
 
 from config.constants import (
-    EmotionLabel,
     HIGH_RISK_EMOTIONS,
     RiskLevel,
     STRESS_SCORE_HIGH_THRESHOLD,
