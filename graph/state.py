@@ -19,7 +19,7 @@ class WellMindState(TypedDict, total=False):
     transcript: str
 
     # --- Emotion / Risk ---
-    emotion: EmotionAnalysis
+    emotion: EmotionAnalysis | None  # None when the analysis failed
     risk_level: RiskLevel
     risk_reassessed: bool
 
@@ -40,6 +40,8 @@ class WellMindState(TypedDict, total=False):
     response_audio_path: str
 
     # --- Routing ---
+    route: str  # path taken: "failed", "safety", "follow_up" or "normal"
+    follow_up_asked: bool  # set by the app once a follow-up has been asked
     needs_memory: bool
     needs_risk_check: bool
     needs_reflection: bool

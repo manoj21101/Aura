@@ -62,10 +62,19 @@ class AppTests(unittest.TestCase):
             self.existed_during_transcription.append(Path(path).exists())
             return self.transcribe(path)
 
+        self.sent = []
+        self.route = None
+
         def invoke(state):
+            self.sent.append(state)
+            if self.route == "crash":
+                raise RuntimeError("workflow crashed")
+            if self.route == "failed":
+                return {"route": "failed", "emotion": None, "response_text": "failed"}
             emotion = SimpleNamespace(label="sad", stress_score=0.9, confidence=0.9)
             return {"emotion": emotion, "risk_level": self.risk,
-                    "conversation_summary": "summary", "response_text": "reply"}
+                    "conversation_summary": "summary", "response_text": "reply",
+                    "route": self.route}
 
         fakes = {
             "sounddevice": types.ModuleType("sounddevice"),
@@ -124,6 +133,48 @@ class AppTests(unittest.TestCase):
     def test_low_risk_does_not_show_helpline(self):
         self.risk = "low"
         self.assertNotIn(HELPLINE, self.text(self.record()))
+
+    def test_failure_shows_error_and_helpline_and_removes_old_result(self):
+        for route in ("failed", "crash"):
+            with self.subTest(route=route):
+                self.risk, self.route = "low", "normal"
+                self.existed_during_transcription.clear()
+                app = self.record()
+                self.assertIn("Risk Level", self.text(app))
+                self.route = route
+                self.click(app, "Start Recording")
+                self.assertIn("something went wrong", app.error[0].value)
+                self.assertIn(HELPLINE, self.text(app))
+                self.assertNotIn("Risk Level", self.text(app))
+
+    def test_helpline_error_clears_after_a_successful_retry(self):
+        self.risk, self.route = "low", "failed"
+        app = self.record()
+        self.route = "normal"
+        self.click(app, "Start Recording")
+        self.assertFalse(app.error)
+        self.assertNotIn(HELPLINE, self.text(app))
+
+    def test_follow_up_answer_is_combined_with_first_message(self):
+        self.risk, self.route = "low", "follow_up"
+        self.transcribe = lambda path: "first"
+        app = self.record()
+        self.assertNotIn("Risk Level", self.text(app))
+        self.assertIn("to answer it", app.info[0].value)
+        self.transcribe, self.route = (lambda path: "second"), "normal"
+        self.click(app, "Start Recording")
+        self.click(app, "Start Recording")
+        self.assertEqual([(s["transcript"], s["follow_up_asked"]) for s in self.sent],
+                         [("first", False), ("first\nsecond", True), ("second", False)])
+
+    def test_follow_up_never_mixes_two_people(self):
+        self.risk, self.route = "low", "follow_up"
+        self.transcribe = lambda path: "first"
+        app = self.record()
+        next(t for t in app.text_input if t.label == "Employee ID").input("OTHER").run()
+        self.transcribe = lambda path: "second"
+        self.click(app, "Start Recording")
+        self.assertEqual((self.sent[-1]["transcript"], self.sent[-1]["follow_up_asked"]), ("second", False))
 
     def test_recording_deleted_after_success(self):
         self.record()
